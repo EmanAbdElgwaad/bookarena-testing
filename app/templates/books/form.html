@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="addbook mt-5">
+        <form action="/books/{{route}}/{{book.id}}" method="POST">
+          <div class="mb-4">
+            <label for="title" class="form-label">Book Title</label>
+            <input value="{{book.title or ""}}" type="text" class="form-control" id="title" name="title"
+              placeholder="eg: Adventures of Tom Sawyer">
+          </div>
+          <div class="mb-4">
+            <label for="author" class="form-label">Book Author</label>
+            <input value="{{book.author or ""}}" type="text" class="form-control" id="author" name="author"
+              placeholder="eg: Mark Twain">
+          </div>
+          <div class="mb-4">
+            <label for="publisher" class="form-label">Book Publisher</label>
+            <input value="{{book.publisher}}" type="text" class="form-control" id="publisher" name="publisher"
+              placeholder="eg: Scholastic Books">
+          </div>
+          <!-- row -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label for="isbn" class="form-label">ISBN</label>
+              <input value="{{book.isbn or ""}}" type="text" class="form-control" id="isbn" name="isbn"
+                placeholder="Enter ISBN">
+            </div>
+            <div class="col-md-6">
+              <label for="isbn13" class="form-label">ISBN 13</label>
+              <input value="{{book.isbn13 or ""}}" type="text" class="form-control" id="isbn13" name="isbn13"
+                placeholder="Enter ISBN 13">
+            </div>
+          </div>
+          <!-- row -->
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="rating" class="form-label">Book Rating</label>
+              <input value="{{book.rating}}" type="number" class="form-control" id="rating" name="rating" min="0"
+                step="0.01" max="5" placeholder="eg: 4.5">
+            </div>
+            <div class="col-md-6">
+              <label for="language" class="form-label">Book Language</label>
+              <select class="form-select" id="language" name="language">
+                <option value="{{book.language}}">Select a Language</option>
+                {% for lang in languages%}
+                <option value="{{ lang }}" {% if book.language==lang %}selected{% endif %}>{{ lang }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+
+
+          </div>
+          {% if route == "edit" %}
+          <button class="btn btn-success mt-4" type="submit">
+            Edit Book
+          </button>
+          {% else %}
+          <div class="row mt-4 mx-1">
+            <button class="col btn btn-success" type="submit">
+              Add Book
+            </button>
+            <div class="col">
+              <h3 class="text-center">
+                OR
+              </h3>
+            </div>
+            <a class="col mt-1" href="/import">
+              Import from Frappe API
+            </a>
+
+          </div>
+          {% endif %}
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

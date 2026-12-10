@@ -1,0 +1,97 @@
+{% extends 'base.html' %} {% block body %}
+<div class="container mt-5" id="book-details">
+    <div class="row">
+        <div class="col-md-4">
+            <img src="https://covers.openlibrary.org/b/isbn/{{book.isbn}}-M.jpg" class="img-fluid mb-3"
+                alt="{{book.title}} - Cover Image" />
+
+            <h4>Assign Book To Member</h4>
+            <form method="post" action="/transaction/add">
+                <div class="form-group">
+                    <label for="member">Select Member:</label>
+                    <select class="form-control" id="member" name="member" style="width: 80%;">
+                        {% for member in members %}
+                        <option value="{{ member.id }}">{{ member.first_name }} {{ member.last_name }}
+                            (@{{member.username}})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <input type="hidden" name="bookId" value="{{ book.id }}">
+                <button type="submit" class="btn btn-primary my-2">Issue Book</button>
+            </form>
+
+        </div>
+        <div class="col-md-8">
+            <h1>{{ book.title }}</h1>
+            <h4>By {{ book.author }}</h4>
+            <p><b>Language:</b> {{ book.language }}</p>
+            <p><b>Publisher:</b> {{ book.publisher }}</p>
+            <p><b>Rating:</b> {{ book.rating }}</p>
+            <p><b>ISBN:</b> {{ book.isbn }}</p>
+            <p><b>ISBN13:</b> {{ book.isbn13 }}</p>
+
+            {% if book.publish_date %}
+            <p><b>Number of Pages:</b> {{ book.number_of_pages }}</p>
+            {%endif%}
+            {% if book.publish_date %}
+            <p><b>Publish Date:</b> {{ book.publish_date }}</p>
+            {%endif%}
+
+            {% if book.subjects %}
+            <h2>Subjects:</h2>
+            <ul>
+                {% for subject in book.subjects %}
+                <li>{{ subject }}</li>
+                {% endfor %}
+            </ul>
+            {%endif%}
+
+            {% if book.subject_places %}
+            <h2>Subject People:</h2>
+            <ul>
+                {% for person in book.subject_people %}
+                <li>{{ person }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %} {% if book.subject_places %}
+            <h2>Subject Places:</h2>
+            <ul>
+                {% for place in book.subject_places %}
+                <li>{{ place }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %} {% if book.links %}
+            <div>
+                <h2>Links:</h2>
+                <ul>
+                    {% for link in book.links %}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %} {% if book.ebooks %}
+            <div>
+                <h2>Ebooks:</h2>
+                <ul>
+                    {% for ebook in book.ebooks %}
+                    <li>
+                        Availability: <a target="_blank" rel="noopener noreferrer" href="{{ ebook.preview_url }}">{{
+                            ebook.availability }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %} {% if book.excerpts %}
+            <div>
+                <h2>Excerpts:</h2>
+                <ul>
+                    {% for excerpt in book.excerpts %}
+                    <li>{{ excerpt.text }} ({{ excerpt.comment }})</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
