@@ -1,4 +1,4 @@
-from app import app, db
+﻿from app import app, db
 from flask import Flask, render_template, request, redirect, flash, url_for, jsonify
 from datetime import datetime, timedelta
 from app.model.Transaction import Transaction
@@ -27,6 +27,11 @@ def add_transaction():
             print("inside")
             flash("User is already holding this book", category="error")
             return redirect("/books")
+
+    active_loans = [t for t in users_transactions if t.return_date is None]
+    if len(active_loans) >= 5:
+        flash("Loan limit reached. A member can have at most 5 active loans.", category="error")
+        return redirect("/books")
 
     total_fine_of_user = calculate_total_fine(users_transactions)
     if total_fine_of_user > 500:
@@ -70,3 +75,4 @@ def return_book():
     else:
         flash("Transaction not found or book already returned", category="error")
     return redirect("/transactions")  # Redirect to a suitable route
+
