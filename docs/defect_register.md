@@ -33,3 +33,32 @@ Error: `jinja2.exceptions.UndefinedError: 'None' has no attribute 'strftime'`
 - Failing commit: `7c2f8b2`
 - Fix commit: `59c8226`
 - Confirmation: 4 passed after the fix
+## DEFECT-02: Transaction constructor ignores the return_date argument
+
+| Field | Value |
+|---|---|
+| ID | DEFECT-02 |
+| Module | Transactions (model) |
+| Related requirement | FR-07 (issue creates a transaction) |
+| Severity | Medium |
+| Priority | Medium |
+| Status | Open (not fixed, kept as a documented finding) |
+| Found by | Code reading, then automated test |
+
+**Steps to reproduce**
+1. Create `Transaction(member_id=1, book_id=1, issue_date=d, due_date=d, return_date=today)`.
+2. Read `t.return_date`.
+
+**Expected result:** `return_date` equals the value passed (today).
+
+**Actual result:** `return_date` is `None`.
+
+**Root cause:** In `app/model/Transaction.py`, the last line of `__init__` is `self.return_date = self.return_date`. It assigns the attribute to itself instead of using the `return_date` parameter.
+
+**Impact:** Any code that builds a Transaction with a return date loses it. The current routes always pass `None`, so the user-visible behavior is not affected today, but the model is wrong and fragile.
+
+**Suggested fix:** `self.return_date = return_date`
+
+**Evidence**
+- Failing test: `tests/test_constructor.py::test_constructor_keeps_return_date`
+- Screenshot: `evidence/defect02_failing_test.png`
