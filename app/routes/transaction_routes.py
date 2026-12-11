@@ -2,7 +2,7 @@
 from flask import Flask, render_template, request, redirect, flash, url_for, jsonify
 from datetime import datetime, timedelta
 from app.model.Transaction import Transaction
-from app.utils import check_borrow_eligibility
+from app.utils import check_borrow_eligibility, remaining_loans
 from app.constants import BORROW_DURATION
 
 
@@ -26,6 +26,8 @@ def add_transaction():
         flash(message, category="error")
         return redirect("/books")
 
+    loans_left = remaining_loans(users_transactions) - 1
+
     new_transaction = Transaction(
         member_id=member_id,
         book_id=book_id,
@@ -37,7 +39,7 @@ def add_transaction():
     try:
         db.session.add(new_transaction)
         db.session.commit()
-        flash("Book issued successfully")
+        flash(f"Book issued successfully. You can borrow {loans_left} more book(s).")
     except Exception as e:
         db.session.rollback()
         flash("Error adding transaction", category="error")
@@ -63,3 +65,4 @@ def return_book():
     else:
         flash("Transaction not found or book already returned", category="error")
     return redirect("/transactions")  # Redirect to a suitable route
+
