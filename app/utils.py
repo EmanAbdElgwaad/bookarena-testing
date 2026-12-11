@@ -76,3 +76,8 @@ def remaining_loans(transactions):
     active_loans = [t for t in transactions if t.return_date is None]
     return max(MAX_ACTIVE_LOANS - len(active_loans), 0)
 
+
+
+def issue_message(loans_left):
+    """Confirmation text shown after a successful borrow (FR-13)."""
+    return f"Book issued successfully. You can borrow {loans_left} more book(s)."
