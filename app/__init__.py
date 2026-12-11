@@ -8,11 +8,11 @@ load_dotenv()
 
 db = SQLAlchemy()
 app = Flask(__name__)
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///project.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "sqlite:///project.db")
 app.secret_key = os.environ.get("SECRET_KEY") or "some_secret_password"  # temporary
 db.init_app(app)
 
-# to prevent circular import🙂
+# to prevent circular import
 from app.routes import (
     general_routes,
     book_routes,
