@@ -1,4 +1,4 @@
-# Defect Register
+﻿# Defect Register
 
 ## DEFECT-01: Transactions page crashes when a book is not yet returned
 
@@ -61,4 +61,4 @@ Error: `jinja2.exceptions.UndefinedError: 'None' has no attribute 'strftime'`
 
 **Evidence**
 - Failing test: `tests/test_constructor.py::test_constructor_keeps_return_date`
-- Screenshot: `evidence/defect02_failing_test.png`
+- Screenshot: `evidence/defect02_failing_test.jpg`
