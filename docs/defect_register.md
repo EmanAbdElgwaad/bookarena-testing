@@ -89,4 +89,4 @@ Error: `jinja2.exceptions.UndefinedError: 'None' has no attribute 'strftime'`
 
 **Evidence**
 - Failing test: `tests/test_books_members.py::test_duplicate_isbn13_rejected_gracefully`
-- Screenshot: `evidence/defect03_failing_test.png`
+- Screenshot: `evidence/defect03_failing_test.jpg`
