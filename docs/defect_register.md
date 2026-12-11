@@ -90,3 +90,81 @@ Error: `jinja2.exceptions.UndefinedError: 'None' has no attribute 'strftime'`
 **Evidence**
 - Failing test: `tests/test_books_members.py::test_duplicate_isbn13_rejected_gracefully`
 - Screenshot: `evidence/defect03_failing_test.jpg`
+
+## DEFECT-04: Bare `except` hides errors when editing books and members
+
+| Field | Value |
+|---|---|
+| ID | DEFECT-04 |
+| Module | Books, Members |
+| Related requirement | FR-03, FR-05 (edit book / edit member) |
+| Severity | Medium |
+| Priority | Medium |
+| Status | Open (documented finding) |
+| Found by | Static analysis (flake8 E722) |
+
+**Location:** `app/routes/book_routes.py:72` and `app/routes/member_routes.py:67`.
+
+**Description:** The edit routes catch every exception with a bare `except:` and only flash a generic message. The real error (for example a duplicate username) is hidden and nothing is logged.
+
+**Root cause:** `except:` without an exception type and without logging or rollback.
+
+**Suggested fix:** Catch `IntegrityError`, call `db.session.rollback()`, and log the error.
+
+**Evidence:** `docs/flake8_report.txt`, `docs/static_analysis.md`
+
+## DEFECT-05: External HTTP requests have no timeout
+
+| Field | Value |
+|---|---|
+| ID | DEFECT-05 |
+| Module | Books (book details), Import |
+| Related requirement | Outside the scoped requirements (external services) |
+| Severity | Medium |
+| Priority | Low |
+| Status | Open (documented finding; the OpenLibrary call is mocked in tests) |
+| Found by | Static analysis (bandit B113) |
+
+**Location:** `app/utils.py:12` and `app/routes/import_routes.py:13`.
+
+**Description:** `requests.get()` is called without a timeout. If the external service is slow or down, the page can hang.
+
+**Suggested fix:** Pass `timeout=5` and handle `requests.RequestException`.
+
+**Evidence:** `docs/bandit_report.txt`
+
+## DEFECT-06: The same book can be issued to two members at the same time
+
+| Field | Value |
+|---|---|
+| ID | DEFECT-06 |
+| Module | Transactions |
+| Related requirement | FR-08 (no availability rule; found in requirements review #3) |
+| Severity | Medium |
+| Priority | Medium |
+| Status | Open (requirement gap, behavior confirmed by a test) |
+| Found by | Requirements review, then automated test |
+
+**Steps to reproduce**
+1. Add two members and one book.
+2. Issue the book to member 1.
+3. Issue the same book to member 2 (POST /transaction/add).
+
+**Expected result:** The second issue is rejected, because the book is already on loan (a book has no copy count).
+
+**Actual result:** Both loans are created.
+
+**Root cause:** `check_borrow_eligibility` only checks the member's own loans. The system has no copy or availability concept.
+
+**Evidence:** `tests/test_borrow_rules.py::test_same_book_two_members` (passes, documenting the current behavior).
+
+## Defect summary
+
+| ID | Title | Severity | Status |
+|---|---|---|---|
+| DEFECT-01 | Transactions page crashes (return_date is None) | High | Fixed and verified |
+| DEFECT-02 | Transaction constructor ignores return_date | Medium | Open |
+| DEFECT-03 | Duplicate ISBN-13 crashes the add-book route | Medium | Open |
+| DEFECT-04 | Bare except in edit routes | Medium | Open |
+| DEFECT-05 | External requests without timeout | Medium | Open |
+| DEFECT-06 | Same book issued to two members | Medium | Open |
