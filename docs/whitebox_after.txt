@@ -1,0 +1,3 @@
+Function | Statements | Statement % | Branches | Branch % | Missing lines | Missing branches
+calculate_total_fine | 8/8 | 100% | 4/4 | 100% | [] | []
+check_borrow_eligibility | 8/8 | 100% | 8/8 | 100% | [] | []
