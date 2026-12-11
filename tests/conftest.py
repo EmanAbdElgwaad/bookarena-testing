@@ -18,3 +18,26 @@ def client():
         yield app.test_client()
         db.session.remove()
         db.drop_all()
+
+_LEVELS = {
+    "test_fine.py": "component",
+    "test_remaining_loans.py": "component",
+    "test_whitebox_borrow.py": "component",
+    "test_constructor.py": "component",
+    "test_borrow_rules.py": "integration",
+    "test_return.py": "integration",
+    "test_loan_limit.py": "integration",
+    "test_books_members.py": "integration",
+    "test_smoke.py": "system",
+    "test_transactions.py": "system",
+    "test_system_workflows.py": "system",
+    "test_acceptance_loans_left.py": "acceptance",
+    "test_bdd_remaining.py": "acceptance",
+}
+
+
+def pytest_collection_modifyitems(items):
+    for item in items:
+        level = _LEVELS.get(item.path.name)
+        if level:
+            item.add_marker(getattr(pytest.mark, level))

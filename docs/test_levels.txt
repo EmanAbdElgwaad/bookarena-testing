@@ -1,0 +1,4 @@
+component : 25/62 tests collected (37 deselected) in 0.06s
+integration : 22/62 tests collected (40 deselected) in 0.05s
+system : 9/62 tests collected (53 deselected) in 0.05s
+acceptance : 6/62 tests collected (56 deselected) in 0.04s
