@@ -1,4 +1,4 @@
-import requests
+﻿import requests
 from datetime import datetime
 from app.constants import FINE_PER_DAY
 
@@ -62,8 +62,7 @@ def check_borrow_eligibility(transactions, book_id):
         if t.book_id == book_id and t.return_date is None:
             return False, "User is already holding this book"
 
-    active_loans = [t for t in transactions if t.return_date is None]
-    if len(active_loans) >= MAX_ACTIVE_LOANS:
+    if remaining_loans(transactions) == 0:
         return False, "Loan limit reached. A member can have at most 5 active loans."
 
     if calculate_total_fine(transactions) > FINE_LIMIT:
@@ -76,3 +75,4 @@ def remaining_loans(transactions):
     """How many more books a member may borrow (FR-13)."""
     active_loans = [t for t in transactions if t.return_date is None]
     return max(MAX_ACTIVE_LOANS - len(active_loans), 0)
+
