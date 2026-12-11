@@ -62,3 +62,31 @@ Error: `jinja2.exceptions.UndefinedError: 'None' has no attribute 'strftime'`
 **Evidence**
 - Failing test: `tests/test_constructor.py::test_constructor_keeps_return_date`
 - Screenshot: `evidence/defect02_failing_test.jpg`
+
+## DEFECT-03: Adding a book with a duplicate ISBN-13 crashes the page
+
+| Field | Value |
+|---|---|
+| ID | DEFECT-03 |
+| Module | Books |
+| Related requirement | FR-02 (ISBN-13 shall be unique) |
+| Severity | Medium |
+| Priority | Medium |
+| Status | Open (documented finding) |
+| Found by | Automated test |
+
+**Steps to reproduce**
+1. Add a book with ISBN-13 9780000000001.
+2. Add another book with the same ISBN-13 (POST /books/add/).
+
+**Expected result:** The second book is rejected with a clear error message and the page stays usable.
+
+**Actual result:** Unhandled `sqlalchemy.exc.IntegrityError` (UNIQUE constraint failed: books.isbn13). The user sees an Internal Server Error.
+
+**Root cause:** In `app/routes/book_routes.py` (`addBooks`, line 50) `db.session.commit()` is called with no `try/except` and no `rollback()`. The database rejects the duplicate, but the route does not handle the error. The members route (`addMembers`) handles the same case correctly with `except IntegrityError`.
+
+**Suggested fix:** Wrap the commit in `try/except IntegrityError`, call `db.session.rollback()`, and flash an error message.
+
+**Evidence**
+- Failing test: `tests/test_books_members.py::test_duplicate_isbn13_rejected_gracefully`
+- Screenshot: `evidence/defect03_failing_test.png`
