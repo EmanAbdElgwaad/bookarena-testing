@@ -70,3 +70,9 @@ def check_borrow_eligibility(transactions, book_id):
         return False, "Fine exceeds 500Rs. Can't borrow more books."
 
     return True, ""
+
+
+def remaining_loans(transactions):
+    """How many more books a member may borrow (FR-13)."""
+    active_loans = [t for t in transactions if t.return_date is None]
+    return max(MAX_ACTIVE_LOANS - len(active_loans), 0)
