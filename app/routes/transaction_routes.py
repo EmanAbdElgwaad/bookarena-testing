@@ -2,7 +2,7 @@
 from flask import Flask, render_template, request, redirect, flash, url_for, jsonify
 from datetime import datetime, timedelta
 from app.model.Transaction import Transaction
-from app.utils import calculate_total_fine
+from app.utils import check_borrow_eligibility
 from app.constants import BORROW_DURATION
 
 
@@ -21,21 +21,9 @@ def add_transaction():
     due_date = issue_date + timedelta(days=BORROW_DURATION)
 
     users_transactions = Transaction.query.filter_by(member_id=member_id).all()
-    print(users_transactions)
-    for transaction in users_transactions:
-        if transaction.book_id == book_id and transaction.return_date is None:
-            print("inside")
-            flash("User is already holding this book", category="error")
-            return redirect("/books")
-
-    active_loans = [t for t in users_transactions if t.return_date is None]
-    if len(active_loans) >= 5:
-        flash("Loan limit reached. A member can have at most 5 active loans.", category="error")
-        return redirect("/books")
-
-    total_fine_of_user = calculate_total_fine(users_transactions)
-    if total_fine_of_user > 500:
-        flash("Fine exceeds 500Rs. Can't borrow more books.", category="error")
+    allowed, message = check_borrow_eligibility(users_transactions, book_id)
+    if not allowed:
+        flash(message, category="error")
         return redirect("/books")
 
     new_transaction = Transaction(
@@ -75,4 +63,3 @@ def return_book():
     else:
         flash("Transaction not found or book already returned", category="error")
     return redirect("/transactions")  # Redirect to a suitable route
-

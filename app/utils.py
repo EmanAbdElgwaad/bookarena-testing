@@ -46,3 +46,27 @@ def calculate_total_fine(transactions):
             fine = FINE_PER_DAY * days_late
             total_fine += fine
     return total_fine
+
+
+MAX_ACTIVE_LOANS = 5
+FINE_LIMIT = 500
+
+
+def check_borrow_eligibility(transactions, book_id):
+    """Decide whether a member may borrow a book (FR-08, FR-13).
+
+    `transactions` are all existing transactions of the member.
+    Returns (allowed, message).
+    """
+    for t in transactions:
+        if t.book_id == book_id and t.return_date is None:
+            return False, "User is already holding this book"
+
+    active_loans = [t for t in transactions if t.return_date is None]
+    if len(active_loans) >= MAX_ACTIVE_LOANS:
+        return False, "Loan limit reached. A member can have at most 5 active loans."
+
+    if calculate_total_fine(transactions) > FINE_LIMIT:
+        return False, "Fine exceeds 500Rs. Can't borrow more books."
+
+    return True, ""
