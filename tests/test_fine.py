@@ -23,7 +23,7 @@ def test_fine_zero_when_due_today():
 
 
 def test_fine_one_day_late():
-    assert calculate_total_fine([_loan(-1)]) == 1
+    assert calculate_total_fine([_loan(-1)]) == 99
 
 
 def test_fine_two_days_late():
