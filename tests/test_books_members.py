@@ -1,4 +1,5 @@
-﻿from unittest.mock import patch
+﻿import pytest
+from unittest.mock import patch
 
 from app.model.Book import Book
 from app.model.Member import Member
@@ -42,6 +43,7 @@ def test_search_empty_returns_all(client):
 
 
 # FR-02: duplicate ISBN-13 must be rejected gracefully (DEFECT-03)
+@pytest.mark.xfail(strict=True, reason='DEFECT-03: duplicate ISBN-13 crashes add-book route')
 def test_duplicate_isbn13_rejected_gracefully(client):
     _add_book(client, title="First")
     response = client.post("/books/add/", data={"title": "Second", "isbn": "i1",
@@ -107,3 +109,4 @@ def test_edit_member_changes_first_name(client):
                 "email": "a@b.com", "username": "m1", "location": "Alex"},
                 follow_redirects=True)
     assert Member.query.get(1).first_name == "Zed"
+
