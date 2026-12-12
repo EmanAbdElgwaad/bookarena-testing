@@ -1,0 +1,192 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.0, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\DELL\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\DELL\Desktop\flask-library-management-main\flask-library-management-main
+configfile: pytest.ini
+testpaths: tests
+plugins: bdd-9.0.1, cov-7.1.0
+collecting ... collected 64 items
+
+tests/test_acceptance_loans_left.py::test_ac01_first_borrow_four_left PASSED [  1%]
+tests/test_acceptance_loans_left.py::test_ac02_fifth_borrow_zero_left PASSED [  3%]
+tests/test_acceptance_loans_left.py::test_ac03_return_frees_a_slot PASSED [  4%]
+tests/test_bdd_remaining.py::test_first_borrow_shows_four_loans_left PASSED [  6%]
+tests/test_bdd_remaining.py::test_fifth_borrow_shows_no_loans_left PASSED [  7%]
+tests/test_bdd_remaining.py::test_returning_a_book_frees_a_slot PASSED   [  9%]
+tests/test_books_members.py::test_search_title_case_insensitive_partial PASSED [ 10%]
+tests/test_books_members.py::test_search_by_author PASSED                [ 12%]
+tests/test_books_members.py::test_search_no_match PASSED                 [ 14%]
+tests/test_books_members.py::test_search_empty_returns_all PASSED        [ 15%]
+tests/test_books_members.py::test_duplicate_isbn13_rejected_gracefully FAILED [ 17%]
+tests/test_books_members.py::test_delete_book PASSED                     [ 18%]
+tests/test_books_members.py::test_duplicate_username_rejected PASSED     [ 20%]
+tests/test_books_members.py::test_member_search_by_first_name PASSED     [ 21%]
+tests/test_books_members.py::test_member_search_by_last_name PASSED      [ 23%]
+tests/test_books_members.py::test_delete_member PASSED                   [ 25%]
+tests/test_books_members.py::test_book_details_with_mock PASSED          [ 26%]
+tests/test_books_members.py::test_edit_book_changes_title PASSED         [ 28%]
+tests/test_books_members.py::test_edit_member_changes_first_name PASSED  [ 29%]
+tests/test_borrow_rules.py::test_borrow_allowed PASSED                   [ 31%]
+tests/test_borrow_rules.py::test_borrow_same_book_twice_rejected PASSED  [ 32%]
+tests/test_borrow_rules.py::test_borrow_allowed_at_fine_500 PASSED       [ 34%]
+tests/test_borrow_rules.py::test_borrow_rejected_at_fine_501 PASSED      [ 35%]
+tests/test_borrow_rules.py::test_same_book_two_members PASSED            [ 37%]
+tests/test_constructor.py::test_constructor_keeps_return_date FAILED     [ 39%]
+tests/test_fine.py::test_fine_zero_when_due_today PASSED                 [ 40%]
+tests/test_fine.py::test_fine_one_day_late PASSED                        [ 42%]
+tests/test_fine.py::test_fine_two_days_late PASSED                       [ 43%]
+tests/test_fine.py::test_no_fine_when_not_yet_due PASSED                 [ 45%]
+tests/test_fine.py::test_fine_sums_over_several_books PASSED             [ 46%]
+tests/test_fine.py::test_fine_empty_list PASSED                          [ 48%]
+tests/test_fine.py::test_fine_at_500_boundary PASSED                     [ 50%]
+tests/test_fine.py::test_fine_at_501_boundary PASSED                     [ 51%]
+tests/test_fine.py::test_returned_book_has_no_fine PASSED                [ 53%]
+tests/test_loan_limit.py::test_fifth_book_allowed PASSED                 [ 54%]
+tests/test_loan_limit.py::test_sixth_book_rejected PASSED                [ 56%]
+tests/test_remaining_loans.py::test_no_loans_leaves_five PASSED          [ 57%]
+tests/test_remaining_loans.py::test_three_active_loans_leave_two PASSED  [ 59%]
+tests/test_remaining_loans.py::test_five_active_loans_leave_zero PASSED  [ 60%]
+tests/test_remaining_loans.py::test_returned_loans_do_not_count PASSED   [ 62%]
+tests/test_return.py::test_return_sets_return_date PASSED                [ 64%]
+tests/test_return.py::test_return_twice_rejected PASSED                  [ 65%]
+tests/test_return.py::test_return_without_loan_does_not_crash PASSED     [ 67%]
+tests/test_return.py::test_fine_shown_on_member_page_when_overdue PASSED [ 68%]
+tests/test_smoke.py::test_home_page_loads PASSED                         [ 70%]
+tests/test_smoke.py::test_books_page_loads_when_empty PASSED             [ 71%]
+tests/test_smoke.py::test_add_member_then_listed PASSED                  [ 73%]
+tests/test_system_workflows.py::test_s1_full_loan_lifecycle PASSED       [ 75%]
+tests/test_system_workflows.py::test_s2_overdue_fine_blocks_borrowing_until_book_returned PASSED [ 76%]
+tests/test_system_workflows.py::test_s3_loan_limit_and_release PASSED    [ 78%]
+tests/test_system_workflows.py::test_s4_loan_limit_is_per_member PASSED  [ 79%]
+tests/test_system_workflows.py::test_s5_search_then_borrow_the_found_book PASSED [ 81%]
+tests/test_transactions.py::test_transactions_page_loads_with_unreturned_book PASSED [ 82%]
+tests/test_whitebox_borrow.py::test_r1_all_conditions_ok PASSED          [ 84%]
+tests/test_whitebox_borrow.py::test_r2_duplicate_only PASSED             [ 85%]
+tests/test_whitebox_borrow.py::test_r3_fine_too_high_only PASSED         [ 87%]
+tests/test_whitebox_borrow.py::test_r4_loan_limit_only PASSED            [ 89%]
+tests/test_whitebox_borrow.py::test_r5_duplicate_and_fine PASSED         [ 90%]
+tests/test_whitebox_borrow.py::test_r6_duplicate_and_limit PASSED        [ 92%]
+tests/test_whitebox_borrow.py::test_r7_fine_and_limit PASSED             [ 93%]
+tests/test_whitebox_borrow.py::test_r8_all_three_fail PASSED             [ 95%]
+tests/test_whitebox_borrow.py::test_returned_copy_of_same_book_is_allowed PASSED [ 96%]
+tests/test_whitebox_borrow.py::test_four_active_loans_still_allowed PASSED [ 98%]
+tests/test_whitebox_borrow.py::test_fine_exactly_500_allowed PASSED      [100%]
+
+================================== FAILURES ===================================
+__________________ test_duplicate_isbn13_rejected_gracefully __________________
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlite3.IntegrityError: UNIQUE constraint failed: books.isbn13
+
+The above exception was the direct cause of the following exception:
+tests\test_books_members.py:47: in test_duplicate_isbn13_rejected_gracefully
+    response = client.post("/books/add/", data={"title": "Second", "isbn": "i1",
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\test.py:1167: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\test.py:1116: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\test.py:988: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\test.py:1264: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\routes\book_routes.py:50: in addBooks
+    db.session.commit()
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\scoping.py:611: in commit
+    return self._proxied.commit()
+           ^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py:2177: in commit
+    trans.commit(_to_root=True)
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit>:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py:1412: in commit
+    self._prepare_impl()
+<sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl>:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py:1386: in _prepare_impl
+    self.session.flush()
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+<sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush>:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py:4769: in _flush
+    with util.safe_reraise():
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\util\langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py:4730: in _flush
+    flush_context.execute()
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py:467: in execute
+    rec.execute(self)
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py:92: in _save_obj
+    _emit_insert_statements(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: books.isbn13
+E   [SQL: INSERT INTO books (title, isbn13, isbn, author, language, publisher, rating, date_added) VALUES (?, ?, ?, ?, ?, ?, ?, ?)]
+E   [parameters: ('Second', '9780000000001', 'i1', 'A', 'English', 'P', 5.0, '2026-12-12 09:20:16.989341')]
+E   (Background on this error at: https://sqlalche.me/e/21/gkpj)
+_____________________ test_constructor_keeps_return_date ______________________
+tests\test_constructor.py:17: in test_constructor_keeps_return_date
+    assert t.return_date == today
+E   assert None == datetime.date(2026, 12, 12)
+E    +  where None = <Transaction (transient 2756927942208)>.return_date
+- generated xml file: C:\Users\DELL\Desktop\flask-library-management-main\flask-library-management-main\docs\results.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_books_members.py::test_duplicate_isbn13_rejected_gracefully
+FAILED tests/test_constructor.py::test_constructor_keeps_return_date - assert...
+======================== 2 failed, 62 passed in 4.61s =========================

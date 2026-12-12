@@ -91,3 +91,19 @@ def test_book_details_with_mock(mock_details, client):
     r = client.get("/books/1")
     assert r.status_code == 200
 
+
+
+def test_edit_book_changes_title(client):
+    _add_book(client)
+    client.post("/books/edit/1", data={"title": "New Title", "isbn": "i1",
+                "isbn13": "9780000000001", "author": "Guido", "language": "English",
+                "publisher": "Pub", "rating": 4}, follow_redirects=True)
+    assert Book.query.get(1).title == "New Title"
+
+
+def test_edit_member_changes_first_name(client):
+    _add_member(client)
+    client.post("/members/edit/1", data={"first_name": "Zed", "last_name": "Hassan",
+                "email": "a@b.com", "username": "m1", "location": "Alex"},
+                follow_redirects=True)
+    assert Member.query.get(1).first_name == "Zed"

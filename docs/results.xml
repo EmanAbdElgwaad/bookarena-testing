@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="64" time="4.607" timestamp="2026-12-12T11:20:17.198424+02:00" hostname="DESKTOP-0VMR06M"><testcase classname="tests.test_acceptance_loans_left" name="test_ac01_first_borrow_four_left" time="0.171" /><testcase classname="tests.test_acceptance_loans_left" name="test_ac02_fifth_borrow_zero_left" time="0.187" /><testcase classname="tests.test_acceptance_loans_left" name="test_ac03_return_frees_a_slot" time="0.167" /><testcase classname="tests.test_bdd_remaining" name="test_first_borrow_shows_four_loans_left" time="0.115" /><testcase classname="tests.test_bdd_remaining" name="test_fifth_borrow_shows_no_loans_left" time="0.138" /><testcase classname="tests.test_bdd_remaining" name="test_returning_a_book_frees_a_slot" time="0.179" /><testcase classname="tests.test_books_members" name="test_search_title_case_insensitive_partial" time="0.052" /><testcase classname="tests.test_books_members" name="test_search_by_author" time="0.050" /><testcase classname="tests.test_books_members" name="test_search_no_match" time="0.052" /><testcase classname="tests.test_books_members" name="test_search_empty_returns_all" time="0.048" /><testcase classname="tests.test_books_members" name="test_duplicate_isbn13_rejected_gracefully" time="0.052"><failure message="sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: books.isbn13&#10;[SQL: INSERT INTO books (title, isbn13, isbn, author, language, publisher, rating, date_added) VALUES (?, ?, ?, ?, ?, ?, ?, ?)]&#10;[parameters: ('Second', '9780000000001', 'i1', 'A', 'English', 'P', 5.0, '2026-12-12 09:20:16.989341')]&#10;(Background on this error at: https://sqlalche.me/e/21/gkpj)">..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlite3.IntegrityError: UNIQUE constraint failed: books.isbn13
+
+The above exception was the direct cause of the following exception:
+tests\test_books_members.py:47: in test_duplicate_isbn13_rejected_gracefully
+    response = client.post("/books/add/", data={"title": "Second", "isbn": "i1",
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\test.py:1167: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\test.py:1116: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\test.py:988: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\werkzeug\test.py:1264: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\routes\book_routes.py:50: in addBooks
+    db.session.commit()
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\scoping.py:611: in commit
+    return self._proxied.commit()
+           ^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py:2177: in commit
+    trans.commit(_to_root=True)
+&lt;sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction.commit&gt;:2: in commit
+    return target(fn, self, _to_root=_to_root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py:1412: in commit
+    self._prepare_impl()
+&lt;sqlalchemy generated _go() wrapper for sqlalchemy.orm.session.SessionTransaction._prepare_impl&gt;:2: in _prepare_impl
+    return target(fn, self)
+           ^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py:1386: in _prepare_impl
+    self.session.flush()
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py:4626: in flush
+    self._flush(objects)
+&lt;sqlalchemy generated warned() wrapper for sqlalchemy.orm.session.Session._flush&gt;:2: in _flush
+    return target(fn, self, objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\util\deprecations.py:281: in warned
+    return fn(*args, **kwargs)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py:4769: in _flush
+    with util.safe_reraise():
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\util\langhelpers.py:166: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py:4730: in _flush
+    flush_context.execute()
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py:467: in execute
+    rec.execute(self)
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py:643: in execute
+    util.preloaded.orm_persistence._save_obj(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py:92: in _save_obj
+    _emit_insert_statements(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py:1250: in _emit_insert_statements
+    result = connection.execute(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py:1494: in execute
+    return meth(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\sql\elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py:1868: in _execute_context
+    return self._exec_single_context(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: books.isbn13
+E   [SQL: INSERT INTO books (title, isbn13, isbn, author, language, publisher, rating, date_added) VALUES (?, ?, ?, ?, ?, ?, ?, ?)]
+E   [parameters: ('Second', '9780000000001', 'i1', 'A', 'English', 'P', 5.0, '2026-12-12 09:20:16.989341')]
+E   (Background on this error at: https://sqlalche.me/e/21/gkpj)</failure></testcase><testcase classname="tests.test_books_members" name="test_delete_book" time="0.064" /><testcase classname="tests.test_books_members" name="test_duplicate_username_rejected" time="0.089" /><testcase classname="tests.test_books_members" name="test_member_search_by_first_name" time="0.054" /><testcase classname="tests.test_books_members" name="test_member_search_by_last_name" time="0.048" /><testcase classname="tests.test_books_members" name="test_delete_member" time="0.063" /><testcase classname="tests.test_books_members" name="test_book_details_with_mock" time="0.070" /><testcase classname="tests.test_books_members" name="test_edit_book_changes_title" time="0.060" /><testcase classname="tests.test_books_members" name="test_edit_member_changes_first_name" time="0.097" /><testcase classname="tests.test_borrow_rules" name="test_borrow_allowed" time="0.094" /><testcase classname="tests.test_borrow_rules" name="test_borrow_same_book_twice_rejected" time="0.096" /><testcase classname="tests.test_borrow_rules" name="test_borrow_allowed_at_fine_500" time="0.120" /><testcase classname="tests.test_borrow_rules" name="test_borrow_rejected_at_fine_501" time="0.095" /><testcase classname="tests.test_borrow_rules" name="test_same_book_two_members" time="0.077" /><testcase classname="tests.test_constructor" name="test_constructor_keeps_return_date" time="0.001"><failure message="assert None == datetime.date(2026, 12, 12)&#10; +  where None = &lt;Transaction (transient 2756927942208)&gt;.return_date">tests\test_constructor.py:17: in test_constructor_keeps_return_date
+    assert t.return_date == today
+E   assert None == datetime.date(2026, 12, 12)
+E    +  where None = &lt;Transaction (transient 2756927942208)&gt;.return_date</failure></testcase><testcase classname="tests.test_fine" name="test_fine_zero_when_due_today" time="0.001" /><testcase classname="tests.test_fine" name="test_fine_one_day_late" time="0.001" /><testcase classname="tests.test_fine" name="test_fine_two_days_late" time="0.001" /><testcase classname="tests.test_fine" name="test_no_fine_when_not_yet_due" time="0.001" /><testcase classname="tests.test_fine" name="test_fine_sums_over_several_books" time="0.001" /><testcase classname="tests.test_fine" name="test_fine_empty_list" time="0.000" /><testcase classname="tests.test_fine" name="test_fine_at_500_boundary" time="0.001" /><testcase classname="tests.test_fine" name="test_fine_at_501_boundary" time="0.001" /><testcase classname="tests.test_fine" name="test_returned_book_has_no_fine" time="0.001" /><testcase classname="tests.test_loan_limit" name="test_fifth_book_allowed" time="0.152" /><testcase classname="tests.test_loan_limit" name="test_sixth_book_rejected" time="0.157" /><testcase classname="tests.test_remaining_loans" name="test_no_loans_leaves_five" time="0.001" /><testcase classname="tests.test_remaining_loans" name="test_three_active_loans_leave_two" time="0.001" /><testcase classname="tests.test_remaining_loans" name="test_five_active_loans_leave_zero" time="0.001" /><testcase classname="tests.test_remaining_loans" name="test_returned_loans_do_not_count" time="0.001" /><testcase classname="tests.test_return" name="test_return_sets_return_date" time="0.083" /><testcase classname="tests.test_return" name="test_return_twice_rejected" time="0.088" /><testcase classname="tests.test_return" name="test_return_without_loan_does_not_crash" time="0.044" /><testcase classname="tests.test_return" name="test_fine_shown_on_member_page_when_overdue" time="0.128" /><testcase classname="tests.test_smoke" name="test_home_page_loads" time="0.060" /><testcase classname="tests.test_smoke" name="test_books_page_loads_when_empty" time="0.050" /><testcase classname="tests.test_smoke" name="test_add_member_then_listed" time="0.058" /><testcase classname="tests.test_system_workflows" name="test_s1_full_loan_lifecycle" time="0.106" /><testcase classname="tests.test_system_workflows" name="test_s2_overdue_fine_blocks_borrowing_until_book_returned" time="0.109" /><testcase classname="tests.test_system_workflows" name="test_s3_loan_limit_and_release" time="0.165" /><testcase classname="tests.test_system_workflows" name="test_s4_loan_limit_is_per_member" time="0.178" /><testcase classname="tests.test_system_workflows" name="test_s5_search_then_borrow_the_found_book" time="0.086" /><testcase classname="tests.test_transactions" name="test_transactions_page_loads_with_unreturned_book" time="0.082" /><testcase classname="tests.test_whitebox_borrow" name="test_r1_all_conditions_ok" time="0.001" /><testcase classname="tests.test_whitebox_borrow" name="test_r2_duplicate_only" time="0.001" /><testcase classname="tests.test_whitebox_borrow" name="test_r3_fine_too_high_only" time="0.001" /><testcase classname="tests.test_whitebox_borrow" name="test_r4_loan_limit_only" time="0.001" /><testcase classname="tests.test_whitebox_borrow" name="test_r5_duplicate_and_fine" time="0.001" /><testcase classname="tests.test_whitebox_borrow" name="test_r6_duplicate_and_limit" time="0.001" /><testcase classname="tests.test_whitebox_borrow" name="test_r7_fine_and_limit" time="0.001" /><testcase classname="tests.test_whitebox_borrow" name="test_r8_all_three_fail" time="0.001" /><testcase classname="tests.test_whitebox_borrow" name="test_returned_copy_of_same_book_is_allowed" time="0.001" /><testcase classname="tests.test_whitebox_borrow" name="test_four_active_loans_still_allowed" time="0.001" /><testcase classname="tests.test_whitebox_borrow" name="test_fine_exactly_500_allowed" time="0.001" /></testsuite></testsuites>
