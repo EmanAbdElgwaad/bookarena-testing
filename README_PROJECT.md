@@ -46,4 +46,5 @@ GitHub Actions runs flake8, bandit and pytest on every push. A deliberately fail
 
 ## Team contributions
 
-Fill in with the real split.
+Eman Elsayed Mohamed AbdElgwaad: carried out the technical work in this repository (all commits).
+Reem Ahmed Amin: took part in choosing the system and reviewing the proposal.
