@@ -1,3 +1,5 @@
+﻿> CSC411 testing project documentation: see README_PROJECT.md
+
 # BookArena Library Management System
 
 BookArena is a web-based library management system that allows you to manage books, members, transactions, and fines efficiently. This project was built using Flask, SQLAlchemy, and Bootstrap.
@@ -87,3 +89,4 @@ flask run
 ## Contributing
 
 Contributions are welcome! Please feel free to open issues and submit pull requests.
+

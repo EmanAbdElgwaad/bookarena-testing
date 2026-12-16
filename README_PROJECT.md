@@ -48,3 +48,8 @@ GitHub Actions runs flake8, bandit and pytest on every push. A deliberately fail
 
 Eman Elsayed Mohamed AbdElgwaad: carried out the technical work in this repository (all commits).
 Reem Ahmed Amin: took part in choosing the system and reviewing the proposal.
+## System version
+BookArena (aldrinjenson/flask-library-management), branch main, downloaded 3 December 2026, Python 3.12. Baseline commit before any change: 32c7ba5.
+
+## CI note
+Static analysis (flake8, bandit) runs on every push but is informational (does not stop the pipeline), because the original code has 19 known style warnings. The test stage stops the pipeline on failure.

@@ -1,4 +1,4 @@
-# Test Plan: BookArena Library Management System
+﻿# Test Plan: BookArena Library Management System
 
 **Course:** CSC411 - Software Verification and Validation
 **Team:** Eman Elsayed Mohamed AbdElgwaad (320230193), Reem Ahmed Amin (320230199)
@@ -70,9 +70,9 @@
 |---|---|
 | Test plan, risks, requirements review, static analysis | Eman |
 | Test design (EP, BVA, decision table, state), white-box, defect register | Eman |
-| Automated tests (component, integration, system, acceptance) | Reem |
-| TDD / ATDD / BDD on FR-13, Locust, CI | Reem |
-| Traceability matrix, final report | Both |
+| Automated tests (component, integration, system, acceptance) | Eman |
+| TDD / ATDD / BDD on FR-13, Locust, CI | Eman |
+| Traceability matrix, final report | Eman |
 | Individual reflection | Each one |
 
 ## 8. Schedule
