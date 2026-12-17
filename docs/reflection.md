@@ -26,8 +26,9 @@ My first defect was found by using the system by hand: the Transactions page cra
 The performance numbers come from one machine with the server and Locust together, so they are approximate. My explanation for the slowness at 30 users (SQLite write locking) is a hypothesis, not proven. Next time I would start the CI earlier and fix the open defects with confirmation tests.
 
 6. My contribution
-I carried out the technical work in this repository myself: test planning, test design, test automation, TDD/ATDD/BDD, performance testing, CI, defect management and the reports. All commits are under my name.
-My teammate Reem Ahmed Amin took part in choosing the system and reviewing the proposal.
+
+My teammate Reem Ahmed Amin co-selected the system under test, co-wrote the SUT documentation (proposal), and supported the early planning. The testing work in this repository was carried out by me.
+
 7. Links to my work
 - Repository: https://github.com/EmanAbdElgwaad/bookarena-testing
 - Defect register: docs/defect_register.md

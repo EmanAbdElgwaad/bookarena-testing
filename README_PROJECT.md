@@ -46,8 +46,7 @@ GitHub Actions runs flake8, bandit and pytest on every push. A deliberately fail
 
 ## Team contributions
 
-Eman Elsayed Mohamed AbdElgwaad: carried out the technical work in this repository (all commits).
-Reem Ahmed Amin: took part in choosing the system and reviewing the proposal.
+Reem Ahmed Amin: co-selected the system under test, co-wrote the SUT documentation (proposal), and supported the early planning. The testing work in this repository was carried out by Eman.
 ## System version
 BookArena (aldrinjenson/flask-library-management), branch main, downloaded 3 December 2026, Python 3.12. Baseline commit before any change: 32c7ba5.
 
